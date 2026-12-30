@@ -7,8 +7,6 @@ Each gesture triggers a keyboard shortcut, like play/pause or volume control.
 I also added gesture smoothing and on-screen labels to make the system usable.
 """
 
-# OLD CODE 
-
 import cv2
 import time
 import subprocess
@@ -17,8 +15,6 @@ from pynput.keyboard import Controller, Key
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 from mediapipe import Image, ImageFormat
-
-
 
 # New helper: detect iPhone camera *non-destructively*
 
@@ -63,8 +59,6 @@ else:
         print("iPhone not found. Falling back to webcam (index 0).")
         CAMERA_INDEX = 0
 
-
-
 # Path to my custom gesture-recognizer model
 GESTURE_MODEL = "/Users/kush/Documents/SFU_CMPT/FALL2025/Gesture_Project/cmpt310/cmpt310.git/cmpt310/models/gesture_recognizer.task"
 
@@ -91,13 +85,13 @@ MEDIA_CONTROLS = {
 
 # Colors used to draw gesture labels on the screen
 GESTURE_COLORS = {
-    "thumbs_up": (0, 255, 0),
-    "fist": (0, 0, 255),
-    "victory": (255, 0, 0),
+    "thumbs_up":  (0, 255, 0),
+    "fist":       (0, 0, 255),
+    "victory":    (255, 0, 0),
     "swipe_left": (0, 128, 255),
     "swipe_right":(0, 128, 255),
-    "open_palm": (200, 200, 200),
-    "none": (100, 100, 100)
+    "open_palm":  (200, 200, 200),
+    "none":       (100, 100, 100)
 }
 
 # These variables help me stabilize the gesture prediction
@@ -142,7 +136,7 @@ def trigger_media_action(action):
 
 
 # Start reading the webcam feed
-cap = cv2.VideoCapture(CAMERA_INDEX)
+cap = cv2.VideoCapture(0)
 prev_time = time.time()
 
 print("Running… press 'q' to quit")
@@ -171,7 +165,7 @@ while True:
 
         x1, y1, x2, y2 = min(xs), min(ys), max(xs), max(ys)
 
-        # Draw the bounding box around the hand  ← FIXED HERE
+        # Draw the bounding box around the hand
         cv2.rectangle(frame, (x1 - 20, y1 - 20), (x2 + 20, y2 + 20), (0, 255, 0), 2)
 
         # Draw each landmark point
@@ -232,8 +226,7 @@ while True:
                 cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 200, 0), 2)
 
     # Show everything in a window
-    cv2.imshow("Gesture Media Player – Project", frame)
-
+    cv2.imshow("Gesture Control – Enhanced", frame)
     # Press 'q' to quit manually
     if cv2.waitKey(1) & 0xFF == ord('q'):
         break

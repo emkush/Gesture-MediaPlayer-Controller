@@ -32,22 +32,46 @@ The architecture is built on a modular **Model-View-Controller (MVC)** pattern, 
 
 ---
 
-## Project Structure
-
-```text
-Gesture_Project/
-├── models/
-│   ├── gesture_recognizer.task   # Custom trained classification model
-│   ├── hand_landmarker.task      # Standard MediaPipe landmark detection
-│   └── Main/
-│       ├── main.py               # Application Entry Point (View)
-│       ├── camera_manager.py     # Hardware Abstraction Layer
-│       ├── gesture_engine.py     # AI Processing & Smoothing Logic (Model)
-│       └── action_controller.py  # Keyboard/Action Execution (Controller)
-├── requirements.txt              # Dependency list
-└── README.md                     # Documentation
+## 🏗️ Project Structure
 
 ```
+📦 CMPT310-Project/
+├── 🚀 run.py                          # Main launcher (START HERE)
+├── 📂 models/                         # AI Models & Training
+│   ├── gesture_recognizer.task        # MediaPipe trained model
+│   ├── gesture_recognizer.ipynb       # Training notebook
+│   └── display_test.py               # Model testing utilities
+├── 📂 src/                           # Core Application
+│   ├── mediapipe_gesture_controller.py # MediaPipe controller
+│   ├── gesture_recognition.py         # AI-based recognition  
+│   └── gesture_api_server.py         # Backend server
+├── 📂 scripts/                       # Scripts & Controllers
+│   ├── improved_gesture_controller.py # Enhanced gesture control
+│   └── test.py                       # Basic testing
+├── 📂 set_data/                      # Training Datasets
+│   ├── asl_alphabet/                 # ASL training data
+│   └── Hagrid_data/                  # HaGRID gesture dataset
+├── 📂 tests/                         # Testing Suite
+│   ├── test_mediapipe_task.py        # Test .task file
+│   ├── test_gestures.py              # Camera testing
+│   └── test_extension.py             # Extension testing
+├── 📂 web-extension/                 # Chrome Extension
+│   ├── manifest.json                 # Extension configuration
+│   ├── background.js                 # Background service worker
+│   ├── content.js                    # Content script for media sites
+│   └── popup.html/.js                # Extension interface
+├── 📂 docs/                          # Documentation
+│   ├── SETUP.md                      # Setup instructions
+│   ├── USAGE.md                      # Usage guidelines
+│   └── TROUBLESHOOTING.md           # Troubleshooting guide
+├── 📂 datasets/                      # Additional Training Data
+│   ├── ann_subsample/                # Annotated samples
+│   ├── ann_test/                     # Test annotations
+│   └── ann_train_val/                # Training/validation data
+└── 📂 mediapipe/                     # MediaPipe Integration
+    └── [MediaPipe source files]      # MediaPipe implementation
+```
+
 ## Installation & Setup
 
 ### 1. Prerequisites
@@ -132,3 +156,4 @@ If volume changes uncontrollably, increase the `CONFIRMATION_FRAMES` or `MIN_CON
 To control the keyboard, the terminal (VS Code, Terminal.app, or iTerm) must be granted **Accessibility** permissions:
 * Go to: **System Settings > Privacy & Security > Accessibility**
 * Ensure your terminal application is checked.
+>>>>>>> main
